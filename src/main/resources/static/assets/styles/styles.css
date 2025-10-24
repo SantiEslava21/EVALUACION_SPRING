@@ -1,0 +1,270 @@
+:root {
+           --primary: #2c3e50;
+           --secondary: #3498db;
+           --success: #27ae60;
+           --warning: #f39c12;
+           --danger: #e74c3c;
+           --light: #ecf0f1;
+           --dark: #2c3e50;
+           --gray: #95a5a6;
+       }
+
+       body {
+           background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+           min-height: 100vh;
+           padding: 20px;
+       }
+
+       .admin-container {
+           max-width: 1400px;
+           margin: 0 auto;
+       }
+
+       .admin-header {
+           background: linear-gradient(to right, var(--primary), var(--secondary));
+           color: white;
+           padding: 25px;
+           border-radius: 12px;
+           box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+           margin-bottom: 30px;
+           text-align: center;
+       }
+
+       .admin-header h1 {
+           font-weight: 700;
+           margin-bottom: 5px;
+           font-size: 2.2rem;
+       }
+
+       .admin-header p {
+           opacity: 0.9;
+           margin-bottom: 0;
+       }
+
+       .section-card {
+           background: white;
+           border-radius: 12px;
+           box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+           margin-bottom: 30px;
+           overflow: hidden;
+           transition: transform 0.3s, box-shadow 0.3s;
+       }
+
+       .section-card:hover {
+           transform: translateY(-5px);
+           box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+       }
+
+       .section-header {
+           background: linear-gradient(to right, var(--primary), #34495e);
+           color: white;
+           padding: 18px 25px;
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+       }
+
+       .section-header h2 {
+           margin: 0;
+           font-size: 1.5rem;
+           font-weight: 600;
+       }
+
+       .section-body {
+           padding: 25px;
+       }
+
+       .btn-admin {
+           border-radius: 6px;
+           font-weight: 600;
+           padding: 10px 20px;
+           transition: all 0.3s;
+           display: inline-flex;
+           align-items: center;
+           gap: 8px;
+       }
+
+       .btn-admin i {
+           font-size: 0.9rem;
+       }
+
+       .btn-new {
+           background: var(--success);
+           border: none;
+           color: white;
+       }
+
+       .btn-new:hover {
+           background: #219653;
+           transform: translateY(-2px);
+           box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+           color: white;
+       }
+
+       .btn-edit {
+           background: var(--warning);
+           border: none;
+           color: white;
+           padding: 6px 12px;
+           font-size: 0.85rem;
+       }
+
+       .btn-edit:hover {
+           background: #e67e22;
+           color: white;
+       }
+
+       .btn-delete {
+           background: var(--danger);
+           border: none;
+           color: white;
+           padding: 6px 12px;
+           font-size: 0.85rem;
+       }
+
+       .btn-delete:hover {
+           background: #c0392b;
+           color: white;
+       }
+
+       .table-admin {
+           border-collapse: separate;
+           border-spacing: 0;
+           width: 100%;
+           border-radius: 8px;
+           overflow: hidden;
+           box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
+       }
+
+       .table-admin thead {
+           background: linear-gradient(to right, var(--secondary), #2980b9);
+           color: white;
+       }
+
+       .table-admin th {
+           padding: 15px 12px;
+           font-weight: 600;
+           border: none;
+       }
+
+       .table-admin td {
+           padding: 12px;
+           vertical-align: middle;
+           border-color: #ecf0f1;
+       }
+
+       .table-admin tbody tr {
+           transition: background 0.3s;
+       }
+
+       .table-admin tbody tr:hover {
+           background-color: #f8f9fa;
+       }
+
+       .table-admin tbody tr:nth-child(even) {
+           background-color: #f8f9fa;
+       }
+
+       .table-admin tbody tr:nth-child(even):hover {
+           background-color: #e9ecef;
+       }
+
+       .badge-status {
+           padding: 6px 12px;
+           border-radius: 20px;
+           font-weight: 600;
+           font-size: 0.8rem;
+       }
+
+       .badge-pending {
+           background: #fff3cd;
+           color: #856404;
+       }
+
+       .badge-confirmed {
+           background: #d1ecf1;
+           color: #0c5460;
+       }
+
+       .badge-completed {
+           background: #d4edda;
+           color: #155724;
+       }
+
+       .badge-cancelled {
+           background: #f8d7da;
+           color: #721c24;
+       }
+
+       .stats-cards {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+           gap: 20px;
+           margin-bottom: 30px;
+       }
+
+       .stat-card {
+           background: white;
+           border-radius: 10px;
+           padding: 20px;
+           box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+           text-align: center;
+           transition: transform 0.3s;
+       }
+
+       .stat-card:hover {
+           transform: translateY(-5px);
+       }
+
+       .stat-card i {
+           font-size: 2rem;
+           margin-bottom: 10px;
+           color: var(--secondary);
+       }
+
+       .stat-card .number {
+           font-size: 1.8rem;
+           font-weight: 700;
+           color: var(--primary);
+           margin: 5px 0;
+       }
+
+       .stat-card .label {
+           color: var(--gray);
+           font-size: 0.9rem;
+       }
+
+       .user-avatar {
+           width: 36px;
+           height: 36px;
+           border-radius: 50%;
+           background: var(--secondary);
+           color: white;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           font-weight: bold;
+           margin-right: 10px;
+       }
+
+       .action-buttons {
+           display: flex;
+           gap: 8px;
+       }
+
+       @media (max-width: 768px) {
+           .section-header {
+               flex-direction: column;
+               align-items: flex-start;
+               gap: 15px;
+           }
+           
+           .table-responsive {
+               border-radius: 8px;
+           }
+           
+           .action-buttons {
+               flex-direction: column;
+           }
+       }

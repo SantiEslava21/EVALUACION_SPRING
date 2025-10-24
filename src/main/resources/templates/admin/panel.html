@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        nav {
+            background-color: #2c3e50;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+        }
+
+        nav ul li {
+            display: inline;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #1abc9c;
+        }
+
+        .logout-btn {
+            background-color: #e74c3c;
+            padding: 0.4rem 0.8rem;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        /* CONTENIDO */
+        main {
+            padding: 2rem;
+        }
+
+        .bienvenida {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .bienvenida h2 {
+            color: #2c3e50;
+        }
+
+        .bienvenida p {
+            color: #555;
+        }
+
+        /* ESTADÍSTICAS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            margin: 0 0 1rem 0;
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        .stat-change {
+            font-size: 0.9rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            margin-top: 0.5rem;
+        }
+
+        .positive {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: #27ae60;
+        }
+
+        .negative {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #c0392b;
+        }
+
+        /* GRÁFICOS Y TABLAS */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .chart-container, .recent-activity {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .chart-container h3, .recent-activity h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            margin-top: 1rem;
+        }
+
+        .activity-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0 0;
+        }
+
+        .activity-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .activity-list li:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-details p {
+            margin: 0;
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+
+        /* ACCIONES RÁPIDAS */
+        .quick-actions {
+            margin-top: 2rem;
+        }
+
+        .quick-actions h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .action-btn {
+            background-color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background-color: #2c3e50;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .action-btn i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav>
+        <h1>Panel de Administración</h1>
+        <ul>
+            <li><a th:href="@{/admin/usuarios}">Usuarios</a></li>
+            <li><a th:href="@{/admin/profesionales}">Profesionales</a></li>
+            <li><a th:href="@{/admin/servicios}">Servicios</a></li>
+            <li><a th:href="@{/admin/citas}">Citas</a></li>
+        </ul>
+        <a th:href="@{/}" class="logout-btn">Cerrar sesión</a>
+    </nav>
+
+    <!-- ================= CONTENIDO PRINCIPAL ================= -->
+    <main>
+        <div class="bienvenida">
+            <h2>Bienvenido al Panel de Administración</h2>
+            <p>Selecciona una de las secciones del menú superior para administrar usuarios, profesionales, servicios o citas.</p>
+        </div>
+
+        <!-- ================= ESTADÍSTICAS ================= -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Usuarios Registrados</h3>
+                <div class="stat-value">1,248</div>
+                <div class="stat-change positive">+12% este mes</div>
+            </div>
+            <div class="stat-card">
+                <h3>Citas del Mes</h3>
+                <div class="stat-value">342</div>
+                <div class="stat-change positive">+5% este mes</div>
+            </div>
+            <div class="stat-card">
+                <h3>Profesionales Activos</h3>
+                <div class="stat-value">48</div>
+                <div class="stat-change positive">+3 este mes</div>
+            </div>
+            <div class="stat-card">
+                <h3>Ingresos Mensuales</h3>
+                <div class="stat-value">$12,580</div>
+                <div class="stat-change negative">-2% este mes</div>
+            </div>
+        </div>
+
+        <!-- ================= GRÁFICOS Y ACTIVIDAD ================= -->
+        <div class="dashboard-grid">
+            <div class="chart-container">
+                <h3>Citas por Servicio (Últimos 30 días)</h3>
+                <div class="chart-placeholder">
+                    Gráfico de citas por servicio
+                </div>
+            </div>
+            <div class="recent-activity">
+                <h3>Actividad Reciente</h3>
+                <ul class="activity-list">
+                    <li>
+                        <div class="activity-icon" style="background-color: #3498db;">U</div>
+                        <div class="activity-details">
+                            <p>Nuevo usuario registrado</p>
+                            <p class="activity-time">Hace 15 minutos</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="activity-icon" style="background-color: #2ecc71;">C</div>
+                        <div class="activity-details">
+                            <p>Cita confirmada con Dr. Martínez</p>
+                            <p class="activity-time">Hace 1 hora</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="activity-icon" style="background-color: #e74c3c;">P</div>
+                        <div class="activity-details">
+                            <p>Nuevo profesional agregado</p>
+                            <p class="activity-time">Hace 3 horas</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="activity-icon" style="background-color: #f39c12;">S</div>
+                        <div class="activity-details">
+                            <p>Servicio actualizado</p>
+                            <p class="activity-time">Ayer, 14:30</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ================= ACCIONES RÁPIDAS ================= -->
+		<div class="quick-actions">
+		    <h3>Acciones Rápidas</h3>
+		    <div class="actions-grid">
+
+		        <!-- 🔹 Agregar Usuario -->
+		        <a th:href="@{/admin/usuarios/nuevo}" class="action-btn">
+		            <i>👤</i>
+		            <span>Agregar Usuario</span>
+		        </a>
+
+		        <!-- 🔹 Agregar Profesional -->
+		        <a th:href="@{/admin/profesionales/nuevo}" class="action-btn">
+		            <i>👨‍⚕️</i>
+		            <span>Agregar Profesional</span>
+		        </a>
+
+		        <!-- 🔹 Crear Servicio -->
+		        <a th:href="@{/admin/servicios/nuevo}" class="action-btn">
+		            <i>📋</i>
+		            <span>Crear Servicio</span>
+		        </a>
+
+		        <!-- 🔹 Generar Reporte (a definir destino) -->
+		        <a th:href="@{/admin/citas/nuevo}" class="action-btn">
+		            <i>📊</i>
+		            <span>Generar cita</span>
+		        </a>
+
+		    </div>
+		</div>
+
+    </main>
+
+    <footer>
+        <p>Sistema de Administración © 2025 — Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html>
